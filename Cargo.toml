@@ -1,0 +1,44 @@
+[package]
+name = "discord-tts-bot"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Discord bot that reads people's messages aloud and plays radio in a voice channel"
+publish = false
+
+[dependencies]
+anyhow = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+dotenvy = "0.15"
+futures = "0.3"
+httpdate = "1"
+regex = "1"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+serenity = { version = "0.12.5", default-features = false, features = [
+    "builder",
+    "cache",
+    "chrono",
+    "client",
+    "gateway",
+    "http",
+    "model",
+    "rustls_backend",
+    "utils",
+    "voice",
+] }
+sha2 = "0.10"
+songbird = { version = "0.6", features = ["builtin-queue"] }
+# Songbird decodes through symphonia: MP3 for TTS audio and radio, AAC (ADTS) for radio.
+symphonia = { version = "0.5", default-features = false, features = ["aac", "mp3"] }
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+tokio-tungstenite = { version = "0.26", features = ["rustls-tls-webpki-roots"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+uuid = { version = "1", features = ["v4"] }
+whatlang = "0.18"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
